@@ -5,7 +5,7 @@ resources:
   - ../../base
 
 images:
-  - name: ghcr.io/REPLACE_ME/campaignflow-contacts-api
+  - name: ghcr.io/tiennguyen3000/campaignflow-contacts-api
     newName: campaignflow-contacts-api
     newTag: local
 

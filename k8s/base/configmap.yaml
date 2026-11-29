@@ -1,0 +1,10 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: contacts-api-config
+data:
+  SPRING_PROFILES_ACTIVE: "k8s"
+  SPRING_DATASOURCE_URL: "jdbc:postgresql://postgres.campaignflow.svc.cluster.local:5432/campaignflow"
+  SPRING_KAFKA_BOOTSTRAP_SERVERS: "kafka.campaignflow.svc.cluster.local:9092"
+  MANAGEMENT_ENDPOINTS_WEB_EXPOSURE_INCLUDE: "health,info,prometheus"
+  JAVA_TOOL_OPTIONS: "-XX:MaxRAMPercentage=70"

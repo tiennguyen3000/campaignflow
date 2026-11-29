@@ -1,0 +1,15 @@
+# Prometheus scrape tối thiểu — đúng cách một backend engineer bắt đầu.
+global:
+  scrape_interval: 10s
+  evaluation_interval: 10s
+
+scrape_configs:
+  - job_name: prometheus
+    static_configs:
+      - targets: ["localhost:9090"]
+
+  # contacts-api chạy trên máy (không trong compose) nên dùng host.docker.internal
+  - job_name: contacts-api
+    metrics_path: /actuator/prometheus
+    static_configs:
+      - targets: ["host.docker.internal:8080"]
